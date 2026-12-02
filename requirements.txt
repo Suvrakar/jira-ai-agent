@@ -1,0 +1,11 @@
+langchain==1.5.2
+langchain-anthropic==1.7.13
+langchain-mcp-adapters==0.3.2
+mcp-atlassian==0.24.8
+python-dotenv
+openpyxl==3.1.5
+requests
+pytest
+streamlit==1.68.0
+langchain-google-genai==4.5.4
+langchain-ollama==1.2.0

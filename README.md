@@ -19,6 +19,26 @@ comments with feedback, run it again and it fixes that too.
 
 Developed and tested on Linux with Python 3.12.
 
+## Screenshots
+
+Taken from the dashboard with made-up sample data and stand-in services.
+
+**Pick a ticket from the sprint**
+
+![Sprint tickets with To Do and In Progress rows; one is selected](docs/screenshots/sprint.png)
+
+**Review the change, then approve or reject**
+
+![Approval screen with the code diff, review time, Approve and Reject](docs/screenshots/approval.png)
+
+**Everything reported after approval** (offline demo)
+
+![Finished run listing the commit, pull request, Teams message, Jira comment, worklog and timesheet](docs/screenshots/result.png)
+
+**Time history**
+
+![Chart and table of estimated against logged hours per ticket](docs/screenshots/history.png)
+
 ## Setup
 
     python3 -m venv .venv

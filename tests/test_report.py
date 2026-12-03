@@ -13,9 +13,9 @@ def test_jira_time(minutes, expected):
 
 
 def test_message_says_ready_for_qa_only_when_tests_pass():
-    ok = build_message("AB-1", "Fix login", "Changed x", True, False, "agent/AB-1", "shop")
-    again = build_message("AB-1", "Fix login", "Changed x", True, True, "agent/AB-1", "shop")
-    bad = build_message("AB-1", "Fix login", "Changed x", False, False, "agent/AB-1", "shop")
+    ok = build_message("AB-1", "Fix login", "Changed x", True, False, "feature/AB-1", "shop")
+    again = build_message("AB-1", "Fix login", "Changed x", True, True, "feature/AB-1", "shop")
+    bad = build_message("AB-1", "Fix login", "Changed x", False, False, "feature/AB-1", "shop")
     assert "ready for QA" in ok and "ready for retest" in again
     assert "TESTS FAILED" in bad and "ready for" not in bad
     assert all(MARKER in m for m in (ok, again, bad))

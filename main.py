@@ -106,7 +106,7 @@ async def run(config: dict, key: str, dry_run: bool, ask=input) -> int:
     repo = Repo(config["REPO_PATH"], config["TEST_COMMAND"],
                 int(config.get("TEST_TIMEOUT") or 600))
     check_clean(repo.root)
-    branch = f"agent/{key}"
+    branch = f"feature/{key}"
     base = config.get("BASE_BRANCH") or "main"
     token = config.get("GITHUB_TOKEN")  # without it, nothing is pushed
     slug = None

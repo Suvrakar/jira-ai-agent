@@ -16,7 +16,7 @@ about 220 lines across four files. It is a workshop demo that can grow later.
    uncommitted changes.
 2. **Read:** the program fetches the ticket summary, description, man-day
    estimate and comments through the Jira MCP server and puts them in the prompt.
-3. **Build:** switch to branch `agent/ABC-123` (create it from `BASE_BRANCH`,
+3. **Build:** switch to branch `feature/ABC-123` (create it from `BASE_BRANCH`,
    default `main`, if missing). The
    agent reads and edits files and runs the test command.
 4. **Approve:** show the diff, the test result and the draft message. Ask for

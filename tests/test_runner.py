@@ -61,7 +61,7 @@ def test_stop_also_ends_the_test_processes():
 
 def test_sections():
     output = ("AB-1: add\nAgent is working...\n\n--- DIFF ---\n-a\n+b\n\n--- TESTS: FAILED ---\nboom\n"
-              "--- MESSAGE ---\nhello\n\nApprove: commit? [y/N] y\nOK      Commit on agent/AB-1\n")
+              "--- MESSAGE ---\nhello\n\nApprove: commit? [y/N] y\nOK      Commit on feature/AB-1\n")
     parts = runner.sections(output)
     assert parts["diff"] == "-a\n+b"
     assert parts["tests"] == "FAILED\nboom"

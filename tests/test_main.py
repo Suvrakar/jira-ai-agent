@@ -149,7 +149,7 @@ def assert_nothing_sent(world, root, sheet):
 def test_approved_run_then_qa_feedback_round(setup):
     config, world, root, sheet = setup
     assert run(config, ["y", "abc", "10"]) == 0
-    assert git(root, "branch", "--show-current").strip() == "agent/AB-1"
+    assert git(root, "branch", "--show-current").strip() == "feature/AB-1"
     assert git(root, "log", "-1", "--format=%s").startswith("AB-1: ")
     assert git(root, "status", "--porcelain") == ""
     assert "ready for QA" in json.dumps(world.teams[0])
@@ -264,9 +264,9 @@ def remote_branches(remote):
 def test_approval_pushes_and_opens_one_pull_request(github, capsys):
     config, world, root, sheet, remote = github
     assert run(config, ["y", "1"]) == 0
-    assert remote_branches(remote) == ["agent/AB-1"]
+    assert remote_branches(remote) == ["feature/AB-1"]
     pull = world.pulls[0]
-    assert (pull["head"], pull["base"], pull["draft"]) == ("agent/AB-1", "main", False)
+    assert (pull["head"], pull["base"], pull["draft"]) == ("feature/AB-1", "main", False)
     assert world.pull_auth == ["Bearer gh-secret"]
     link = "https://github.com/acme/demo/pull/1"
     assert link in json.dumps(world.teams[0]) and link in world.comments[-1]["body"]
@@ -277,7 +277,7 @@ def test_approval_pushes_and_opens_one_pull_request(github, capsys):
     git(root, "commit", "-qam", "other")
     assert run(config, ["y", "1"]) == 0  # QA round: same pull request, updated
     assert len(world.pulls) == 1 and link in json.dumps(world.teams[1])
-    assert git(remote, "rev-parse", "agent/AB-1") == git(root, "rev-parse", "HEAD")
+    assert git(remote, "rev-parse", "feature/AB-1") == git(root, "rev-parse", "HEAD")
 
 
 @pytest.mark.parametrize("answers,dry_run", [(["n"], False), ([], True)])
@@ -307,7 +307,7 @@ def test_failed_pull_request_still_says_branch_was_pushed(github):
     config, world, root, sheet, remote = github
     world.pull_status = 422
     assert run(config, ["y", "1"]) == 1
-    assert remote_branches(remote) == ["agent/AB-1"]
+    assert remote_branches(remote) == ["feature/AB-1"]
     assert "pushed, open a pull request" in json.dumps(world.teams[0])
 
 

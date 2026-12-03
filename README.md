@@ -100,7 +100,7 @@ and `TEST_TIMEOUT_<NAME>` (seconds, default 600) are optional.
     .venv/bin/python main.py ABC-123 --dry-run   # shows everything, sends nothing
     .venv/bin/python main.py ABC-123             # asks before sending
 
-1. The agent works on branch `agent/ABC-123`.
+1. The agent works on branch `feature/ABC-123`.
 2. You see the diff, the test result and the message, and answer `y` or `n`.
 3. On `y` it asks your review minutes, commits, pushes and opens a pull request
    (if `GITHUB_TOKEN` is set), posts to Teams, comments on the ticket, adds a
@@ -125,7 +125,7 @@ only comments after the agent's last report are treated as feedback.
 - The target repository must be clean before a run. After `n`, a dry run or an
   error, discard the edits with `git restore .` and `git clean -n` (check the
   list, then `git clean -f`), or commit them.
-- `--dry-run` still edits files on the agent branch and still calls the model.
+- `--dry-run` still edits files on the ticket branch and still calls the model.
 - Tests execute newly written code **before** you see the diff. Use a development
   copy with no production credentials. The test command is run without variables
   whose names contain KEY, TOKEN, SECRET, PASSWORD or WEBHOOK, but it can still

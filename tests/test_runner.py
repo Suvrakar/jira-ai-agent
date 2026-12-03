@@ -99,6 +99,7 @@ def test_full_demo_run_can_be_approved():
     wait(lambda: not run.running)
     assert run.code == 0, run.output
     assert "TEAMS CHANNEL RECEIVED" in run.output
+    assert "Excel Online row" in run.output and "Google Sheets row" in run.output
 
 
 def test_demo_rejection_is_reported_as_failure():

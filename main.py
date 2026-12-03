@@ -14,7 +14,7 @@ from dotenv import dotenv_values
 from agent import (build_task, get_ticket, jira_session, model_choice, model_key, new_feedback,
                    run_agent)
 from report import (add_timesheet_row, build_message, deliver, github_slug, jira_time,
-                    open_pull_request, push_branch, send_teams)
+                    open_pull_request, push_branch, send_row, send_teams)
 from tools import Repo
 
 HERE = Path(__file__).parent
@@ -23,7 +23,7 @@ OPTIONAL = ("ANTHROPIC_BASE_URL", "MODEL", "JIRA_USERNAME", "JIRA_API_TOKEN", "J
             "JIRA_ESTIMATE_FIELD", "BASE_BRANCH", "TEST_TIMEOUT", "TEAMS_WEBHOOK_URL", "TIMESHEET",
             "GITHUB_TOKEN", "GITHUB_API_URL", "JIRA_PROJECT",
             "ANTHROPIC_API_KEY", "GOOGLE_API_KEY", "OPENAI_API_KEY", "MODEL_API_KEY", "MODEL_BASE_URL",
-            "MODEL_PRACTICE")
+            "MODEL_PRACTICE", "EXCEL_WEBHOOK_URL", "GSHEET_WEBHOOK_URL")
 
 
 class Stop(Exception):
@@ -181,6 +181,13 @@ async def run(config: dict, key: str, dry_run: bool, ask=input) -> int:
             published = await deliver([("GitHub push and pull request", publish_branch)])
         message = message_for(where)
 
+        online = []  # optional copies of the time row; the local Excel file is always written
+        if url := config.get("EXCEL_WEBHOOK_URL"):
+            online.append(("Excel Online row (accepted by the flow)",
+                           lambda url=url: send_row(url, row, "Excel Online flow")))
+        if sheet_url := config.get("GSHEET_WEBHOOK_URL"):
+            online.append(("Google Sheets row",
+                           lambda: send_row(sheet_url, row, "Google Sheets", confirm=True)))
         results = published + await deliver([
             ("Teams message", lambda: send_teams(config["TEAMS_WEBHOOK_URL"], message)),
             ("Jira comment", lambda: jira["jira_add_comment"].ainvoke(
@@ -189,6 +196,7 @@ async def run(config: dict, key: str, dry_run: bool, ask=input) -> int:
                 {"issue_key": key, "time_spent": spent, "comment": note})),
             ("Excel timesheet", lambda: add_timesheet_row(
                 config.get("TIMESHEET") or HERE / "timesheet.xlsx", row)),
+            *online,
         ])
 
     print(f"OK      Commit on {branch}")

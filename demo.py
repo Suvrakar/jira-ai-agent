@@ -1,5 +1,5 @@
 """Practice run: the real agent program, git and Jira MCP server on a tiny made-up project,
-with local stand-ins for Jira, GitHub and Teams.
+with local stand-ins for Jira, GitHub, Teams and the online timesheets.
 
     .venv/bin/python demo.py          # offline: the model's replies are scripted
     .venv/bin/python demo.py --real   # your model (MODEL_PRACTICE or MODEL in .env)
@@ -62,7 +62,8 @@ def demo(auto: bool, real: bool = False) -> int:
                   "JIRA_PERSONAL_TOKEN": "demo", "JIRA_ESTIMATE_FIELD": "customfield_10010",
                   "REPO_PATH": str(root), "TEST_COMMAND": f"{shlex.quote(sys.executable)} check.py",
                   "GITHUB_TOKEN": "demo", "GITHUB_API_URL": url,
-                  "TEAMS_WEBHOOK_URL": f"{url}/teams", "TIMESHEET": str(folder / "timesheet.xlsx")}
+                  "TEAMS_WEBHOOK_URL": f"{url}/teams", "TIMESHEET": str(folder / "timesheet.xlsx"),
+                  "EXCEL_WEBHOOK_URL": f"{url}/excel", "GSHEET_WEBHOOK_URL": f"{url}/gsheet"}
 
         if real:  # the stand-in Claude address must not be used
             del config["ANTHROPIC_API_KEY"], config["ANTHROPIC_BASE_URL"]
@@ -77,9 +78,9 @@ def demo(auto: bool, real: bool = False) -> int:
 
         if real:
             show("PRACTICE", f"Real model: {config['MODEL']}. It sees only the made-up project.\n"
-                             "Jira, GitHub and Teams are local stand-ins.")
+                             "Jira, GitHub, Teams and online sheets are local stand-ins.")
         else:
-            show("SIMULATION", "Jira, Claude, GitHub and Teams are local stand-ins.")
+            show("SIMULATION", "Jira, Claude, GitHub, Teams and online sheets are local stand-ins.")
         try:
             code = asyncio.run(main.run(config, "AB-1", False, ask=ask))
         except Exception as error:

@@ -33,7 +33,7 @@ Taken from the dashboard with made-up sample data and stand-in services.
 
 **Everything reported after approval** (offline demo)
 
-![Finished run listing the commit, pull request, Teams message, Jira comment, worklog and timesheet](docs/screenshots/result.png)
+![Finished run listing the commit, pull request, Teams message, Jira comment, worklog, Excel timesheet, Excel Online row and Google Sheets row](docs/screenshots/result.png)
 
 **Time history**
 
@@ -82,6 +82,9 @@ must support tool calling.
 its products and read by human reviewers, and not to send confidential data. Use
 them for practice only: `MODEL_PRACTICE=google_genai:gemini-3.8-flash`, then
 `.venv/bin/python demo.py --real`, or tick **Use a real model** in demo mode.
+
+**Online timesheet (optional):** each approved run can also add its time row to
+Excel Online or Google Sheets. See [docs/online-timesheet.md](docs/online-timesheet.md).
 
 ## Offline demo
 

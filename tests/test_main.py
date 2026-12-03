@@ -23,6 +23,7 @@ class World:
         self.teams_status = 200
         self.pulls, self.pull_auth, self.pull_status = [], [], 201
         self.sprint, self.jql = [], []
+        self.excel, self.gsheet, self.gsheet_reply = [], [], {"ok": True}
 
 
 def handler(world):
@@ -69,6 +70,12 @@ def handler(world):
                     return self.reply({"message": "Validation Failed"}, world.pull_status)
                 world.pulls.append({**data, "html_url": "https://github.com/acme/demo/pull/1"})
                 return self.reply(world.pulls[-1], 201)
+            if path == "/excel":
+                world.excel.append(data)
+                return self.reply({}, 202)
+            if path == "/gsheet":
+                world.gsheet.append(data)
+                return self.reply(world.gsheet_reply)
             if path == "/teams":
                 world.teams.append(data)
                 return self.reply({}, world.teams_status)

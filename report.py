@@ -12,6 +12,7 @@ from openpyxl import Workbook, load_workbook
 
 MARKER = "Sent by the Jira dev agent."
 HEADER = ["Date", "Ticket", "Estimate (man-days)", "Agent minutes", "Review minutes", "Tests"]
+ROW_KEYS = ["date", "ticket", "estimate_man_days", "agent_minutes", "review_minutes", "tests"]
 
 
 def jira_time(minutes: float) -> str:
@@ -71,9 +72,30 @@ def send_teams(url: str, text: str) -> None:
             "body": [{"type": "TextBlock", "text": text, "wrap": True}]}
     payload = {"type": "message", "attachments": [
         {"contentType": "application/vnd.microsoft.card.adaptive", "content": card}]}
-    response = requests.post(url, json=payload, timeout=30)
-    if not response.ok:  # do not echo the URL: it contains the webhook secret
-        raise RuntimeError(f"Teams webhook returned HTTP {response.status_code}")
+    post_webhook("Teams webhook", url, payload)
+
+
+def post_webhook(name: str, url: str, payload: dict) -> requests.Response:
+    """POST to a secret address. Errors never repeat the address."""
+    try:
+        response = requests.post(url, json=payload, timeout=30)
+    except requests.RequestException as error:  # its text contains the address
+        raise RuntimeError(f"{name} could not be reached ({type(error).__name__})") from None
+    if not response.ok:
+        raise RuntimeError(f"{name} returned HTTP {response.status_code}")
+    return response
+
+
+def send_row(url: str, row: list, name: str, confirm: bool = False) -> None:
+    """Send one timesheet row to an online sheet. With confirm, it must answer {"ok": true}."""
+    response = post_webhook(name, url, dict(zip(ROW_KEYS, row)))
+    if confirm:
+        try:
+            saved = response.json().get("ok") is True
+        except ValueError:
+            saved = False
+        if not saved:
+            raise RuntimeError(f"{name} did not confirm the row. Check the script's deployment.")
 
 
 def add_timesheet_row(path, row: list) -> None:
